@@ -58,6 +58,11 @@ Settings reports the expected filename if it cannot find the desktop entry.
   (e.g. `rpm`) to assist with easier bug report handling.
 
 ## Security
+- The Build Linux release workflow produces unsigned AppImages and tarballs
+  on build-only runs. Release runs sign the AppImage and create a detached
+  tarball signature when both `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE` are
+  configured. An empty pair produces unsigned packages. An incomplete pair
+  or a signing error fails packaging.
 - Packages MUST NOT add default arguments that weaken the security of
   Spectra, including but not limited to `--no-sandbox`.
 - Packages MUST NOT be built with disabled build-time security features
