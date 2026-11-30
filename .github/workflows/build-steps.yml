@@ -13,6 +13,11 @@ on:
       runs-on:
         required: true
         type: string
+    secrets:
+      GPG_PRIVATE_KEY:
+        required: false
+      GPG_PASSPHRASE:
+        required: false
 
 permissions:
   contents: read

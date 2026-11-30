@@ -39,6 +39,10 @@ Regenerate it from that source with `resvg --width 256 b-found-line-redraw.svg p
 The tarball carries it as `product_logo_256.png`. The AppImage and
 Debian/RPM installers use it as `spectra.png`.
 
+Default-browser registration uses the host's `xdg-settings` and `xdg-mime`
+from the `xdg-utils` package. The tarball and AppImage rely on those tools
+being available on `PATH`.
+
 For default-browser registration, use `spectra.desktop`. If you configure a
 different desktop ID with `HELIUM_DESKTOP`, install the matching file.
 Settings reports the expected filename if it cannot find the desktop entry.
@@ -58,6 +62,11 @@ Settings reports the expected filename if it cannot find the desktop entry.
   (e.g. `rpm`) to assist with easier bug report handling.
 
 ## Security
+- The Build Linux release workflow produces unsigned AppImages and tarballs
+  on build-only runs. Release runs sign the AppImage and create a detached
+  tarball signature when both `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE` are
+  configured. An empty pair produces unsigned packages. An incomplete pair
+  or a signing error fails packaging.
 - Packages MUST NOT add default arguments that weaken the security of
   Spectra, including but not limited to `--no-sandbox`.
 - Packages MUST NOT be built with disabled build-time security features

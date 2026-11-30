@@ -43,9 +43,7 @@ libvk_swiftshader.so
 libvulkan.so.1
 resources.pak
 v8_context_snapshot.bin
-vk_swiftshader_icd.json
-xdg-mime
-xdg-settings"
+vk_swiftshader_icd.json"
 
 echo "copying release files and creating $_tarball_name.tar.xz"
 
