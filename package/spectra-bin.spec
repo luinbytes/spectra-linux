@@ -1,4 +1,4 @@
-%define version 0.22.2.2
+%define version 0.22.4.2
 %global debug_package %{nil}
 
 Name:    spectra-bin
