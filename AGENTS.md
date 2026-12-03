@@ -188,6 +188,14 @@ the change that introduces them.
   for this file, and vice versa, in the same piece of work.
 - Packaging facts: desktop file, metainfo, wrapper scripts, and
   the deb repo metadata still match what the build produces.
+- Known mismatch, fix before any release:
+  package/io.github.luinbytes.spectra.metainfo.xml:29 lists
+  release 0.22.2.2 while the build version is 0.22.4.2 (from
+  utils/helium_version.py in the core). .github/bump-hook.sh
+  normally syncs it, but the manual spec fix 4a5132f only updated
+  the spec. The .deb ships the file verbatim (package/mkdeb.sh:32,
+  package/spectra-bin.spec:72-83). Remove this entry in the change
+  that corrects it.
 
 ## Repository hygiene
 
